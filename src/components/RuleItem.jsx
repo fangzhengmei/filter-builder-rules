@@ -25,6 +25,9 @@ function RuleItem({ rule, fields, onUpdate, onDelete }) {
 
   const handleFieldChange = (e) => {
     const newField = e.target.value;
+    if (newField === rule.field) {
+      return;
+    }
     const newFieldType = fields.find(f => f.name === newField)?.type || 'string';
     const defaultOperator = defaultOperatorsByType[newFieldType] || OperatorTypes.CONTAINS;
     const defaultValue = newFieldType === 'boolean' ? 'true' : '';

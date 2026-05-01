@@ -536,4 +536,24 @@ describe('RuleItem 组件 - 回归测试', () => {
     expect(callArgs.operator).toBeDefined();
     expect(callArgs.value).toBeDefined();
   });
+
+  it('选择相同字段时不应触发更新', () => {
+    const rule = createRuleItem('name', OperatorTypes.CONTAINS, '张三');
+    const onUpdate = vi.fn();
+    const onDelete = vi.fn();
+
+    render(
+      <RuleItem
+        rule={rule}
+        fields={FieldDefinitions}
+        onUpdate={onUpdate}
+        onDelete={onDelete}
+      />
+    );
+
+    const fieldSelect = screen.getByLabelText('字段');
+    fireEvent.change(fieldSelect, { target: { value: 'name' } });
+
+    expect(onUpdate).not.toHaveBeenCalled();
+  });
 });
