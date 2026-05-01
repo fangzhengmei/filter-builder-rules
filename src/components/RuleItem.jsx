@@ -11,6 +11,12 @@ const operatorOptions = [
   { value: OperatorTypes.ENDS_WITH, label: '结尾', types: ['string'] }
 ];
 
+const defaultOperatorsByType = {
+  string: OperatorTypes.CONTAINS,
+  number: OperatorTypes.GREATER_THAN,
+  boolean: OperatorTypes.EQUALS
+};
+
 function RuleItem({ rule, fields, onUpdate, onDelete }) {
   const selectedField = fields.find(f => f.name === rule.field);
   const fieldType = selectedField?.type || 'string';
@@ -20,12 +26,13 @@ function RuleItem({ rule, fields, onUpdate, onDelete }) {
   const handleFieldChange = (e) => {
     const newField = e.target.value;
     const newFieldType = fields.find(f => f.name === newField)?.type || 'string';
-    const defaultOperator = operatorOptions.find(op => op.types.includes(newFieldType))?.value || OperatorTypes.CONTAINS;
+    const defaultOperator = defaultOperatorsByType[newFieldType] || OperatorTypes.CONTAINS;
+    const defaultValue = newFieldType === 'boolean' ? 'true' : '';
     
     onUpdate({
       field: newField,
       operator: defaultOperator,
-      value: ''
+      value: defaultValue
     });
   };
 

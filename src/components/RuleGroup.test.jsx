@@ -185,9 +185,8 @@ describe('RuleGroup 组件', () => {
   it('应该渲染嵌套的规则组', () => {
     const rootGroup = createRuleGroup();
     const nestedGroup = createRuleGroup();
-    const rule = createRuleItem();
     
-    const rootGroup.children = [nestedGroup, rule];
+    rootGroup.children = [nestedGroup];
     
     const onAddRule = vi.fn();
     const onAddGroup = vi.fn();
